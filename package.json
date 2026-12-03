@@ -1,0 +1,19 @@
+{
+  "name": "bibleblog",
+  "version": "1.1.0",
+  "private": true,
+  "description": "바이블로그 — 성경 통독 플랜 · 데일리 묵상 · 설교 노트",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node scripts/migrate-to-postgres.js",
+    "backup": "node scripts/backup.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "pg": "^8.23.1"
+  }
+}

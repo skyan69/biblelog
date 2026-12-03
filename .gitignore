@@ -1,0 +1,7 @@
+data/
+.env
+node_modules/
+*.json.gz
+*.db
+바이블로그-내기록.json
+.DS_Store
