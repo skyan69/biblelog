@@ -1,0 +1,29 @@
+# Render 배포 설정 (Blueprint). 비밀 값은 sync: false → Render 대시보드에서 직접 입력 (저장소에 올리지 않음)
+services:
+  - type: web
+    name: bibleblog
+    runtime: node
+    plan: free
+    region: singapore          # Supabase 프로젝트도 Singapore로 만들면 DB 왕복이 가장 짧아요
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production      # Secure 쿠키 + HSTS + 프록시 IP 사용
+      - key: DATABASE_URL
+        sync: false            # Supabase › Connect › Session pooler 접속 문자열
+      - key: DATABASE_CA_CERT
+        sync: false            # 선택(권장): Supabase SSL 인증서(prod-ca-2021.crt) 내용 전체
+      - key: SUPABASE_URL
+        sync: false            # https://<프로젝트>.supabase.co  (백업 저장용)
+      - key: SUPABASE_SERVICE_KEY
+        sync: false            # Supabase secret 키 (서버 전용, 절대 공개 금지)
+      - key: GEMINI_API_KEY
+        sync: false            # 선택: AI 플랜 설계 (Google AI Studio 무료 키)
+      - key: ALLOW_SIGNUP
+        value: "true"          # 내 계정을 만든 뒤 "false"로 바꾸면 가입 차단
+      - key: BACKUP_INTERVAL_HOURS
+        value: "24"
+      - key: BACKUP_KEEP
+        value: "30"

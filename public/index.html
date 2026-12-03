@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>바이블로그</title>
+<meta name="theme-color" content="#f6f0e9">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- 로고: 얇은 십자가 — 끝으로 갈수록 도톰해지다 날카롭게 끝남 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-cross" viewBox="0 0 40 64">
+    <g transform="translate(20 21)" fill="var(--accent)">
+      <path d="M-1,0 L-1,-11 Q-1,-14 -3.4,-15.6 L0,-20 L3.4,-15.6 Q1,-14 1,-11 L1,0Z"/>
+      <path transform="rotate(90)" d="M-1,0 L-1,-8 Q-1,-11 -3.4,-12.6 L0,-17 L3.4,-12.6 Q1,-11 1,-8 L1,0Z"/>
+      <path transform="rotate(-90)" d="M-1,0 L-1,-8 Q-1,-11 -3.4,-12.6 L0,-17 L3.4,-12.6 Q1,-11 1,-8 L1,0Z"/>
+      <path transform="rotate(180)" d="M-1,0 L-1,-33 Q-1,-36 -3.4,-37.6 L0,-42 L3.4,-37.6 Q1,-36 1,-33 L1,0Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div id="auth" class="auth" hidden>
+  <div class="auth-card">
+    <svg class="logo-mark lg" aria-hidden="true"><use href="#logo-cross"/></svg>
+    <div class="brand-lg">바이블로그</div>
+    <p class="muted">하루 세 장, 말씀과 함께 걷는 기록</p>
+    <form id="authForm" autocomplete="on">
+      <label>아이디<input name="username" autocomplete="username" required minlength="3" maxlength="30"></label>
+      <label>비밀번호<span class="pw-wrap"><input name="password" type="password" autocomplete="current-password" required minlength="8"><button type="button" class="pw-eye" aria-label="비밀번호 보기" aria-pressed="false"></button></span></label>
+      <label id="pw2Wrap" hidden>비밀번호 확인<span class="pw-wrap"><input name="password2" type="password" autocomplete="new-password" minlength="8"><button type="button" class="pw-eye" aria-label="비밀번호 보기" aria-pressed="false"></button></span></label>
+      <p class="error" id="authError"></p>
+      <button class="btn primary block" id="authSubmit">로그인</button>
+    </form>
+    <div class="auth-links"><button class="link" id="authToggle">처음이신가요? 회원가입</button><button class="link muted" id="recoverToggle">아이디 · 비밀번호 찾기</button></div>
+    <form id="recoverForm" class="recover" hidden autocomplete="off">
+      <p class="small muted" style="margin:0">가입할 때 받은 <b>복구 코드</b>(16자리)로 아이디를 확인하고 비밀번호를 새로 정할 수 있어요.</p>
+      <label>복구 코드<input name="code" placeholder="ABCD-1234-EFGH-5678" autocapitalize="characters" spellcheck="false" required></label>
+      <button type="button" class="btn block" id="recoverFind">아이디 확인</button>
+      <p class="recover-result" id="recoverResult" hidden></p>
+      <label>새 비밀번호 (8자 이상)<span class="pw-wrap"><input name="newPassword" type="password" autocomplete="new-password" minlength="8"><button type="button" class="pw-eye" aria-label="비밀번호 보기" aria-pressed="false"></button></span></label>
+      <p class="error" id="recoverError"></p>
+      <button class="btn primary block">비밀번호 재설정하고 로그인</button>
+      <button type="button" class="link" id="recoverBack">← 로그인으로 돌아가기</button>
+    </form>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <a href="#/home" class="brand"><svg class="logo-mark" aria-hidden="true"><use href="#logo-cross"/></svg><span>바이블로그</span></a>
+    <nav class="tabs" id="tabs">
+      <a href="#/home" data-tab="home">홈</a>
+      <a href="#/daily" data-tab="daily">데일리 묵상</a>
+      <a href="#/sermons" data-tab="sermons">설교 노트</a>
+      <a href="#/reports" data-tab="reports">리포트</a>
+      <a href="#/settings" data-tab="settings">설정</a>
+    </nav>
+  </header>
+  <main id="view" class="view"></main>
+  <nav class="bottomnav" id="bottomnav">
+    <a href="#/home" data-tab="home"><span>⌂</span>홈</a>
+    <a href="#/daily" data-tab="daily"><span>✎</span>데일리</a>
+    <a href="#/sermons" data-tab="sermons"><span>❡</span>설교</a>
+    <a href="#/reports" data-tab="reports"><span>☰</span>리포트</a>
+    <a href="#/settings" data-tab="settings"><span>⚙</span>설정</a>
+  </nav>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close aria-label="닫기">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="/bible-data.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

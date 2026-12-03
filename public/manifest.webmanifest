@@ -1,0 +1,9 @@
+{
+  "name": "바이블로그",
+  "short_name": "바이블로그",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f0e9",
+  "theme_color": "#6b1f2e",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
